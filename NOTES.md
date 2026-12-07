@@ -618,3 +618,9 @@ Total                 48 tests · 320 assertions · 8.6s
 
 ### What
 - Created 22 UK contacts (tag `uk-personal-2026-12`) and campaign #18 on template 5 for 14:30–15:57 UK today, one email every 250 s. Details are in `session.md` under "UK personal outreach".
+
+## [2026-12-07 19:00] Ops — Distributor name cleanup and DMARC quarantine
+
+### What
+- Cleaned 104 queued distributor company/first names (originals backed up). Removed one contact with no usable name from #10. All 196 queued subjects checked clean.
+- DMARC changed from `p=none` to `p=quarantine` with `rua` reports to sameer@digitelly.net, through the Hostinger DNS API. Only `_dmarc` was replaced.
