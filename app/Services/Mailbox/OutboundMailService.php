@@ -50,7 +50,7 @@ class OutboundMailService
                 'contact_id' => $data['contact_id'] ?? null,
                 'campaign_send_id' => $data['campaign_send_id'] ?? null,
                 'from_email' => $mailbox->email,
-                'from_name' => $mailbox->display_name,
+                'from_name' => $data['from_name'] ?? $mailbox->display_name,
                 'subject' => $data['subject'] ?? null,
                 'plain_body' => $data['plain_body'] ?? null,
                 'html_body' => $data['html_body'] ?? null,

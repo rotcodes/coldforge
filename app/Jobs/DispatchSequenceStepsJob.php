@@ -71,6 +71,7 @@ class DispatchSequenceStepsJob implements ShouldQueue
         $existing = MailMessage::where('idempotency_key', $idempotency)->first();
         $mail = EmailRenderer::render($step->template, $contact, $campaignSend);
         $message = $existing ?: $outbound->create([
+            'from_name' => $step->template->from_name,
             'subject' => $mail['subject'],
             'html_body' => $mail['html'],
             'plain_body' => $mail['text'],

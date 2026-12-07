@@ -582,3 +582,14 @@ Total                 48 tests · 320 assertions · 8.6s
 - Keep `Personal cold outreach — software engineer` active for personal engineering outreach.
 - Add `USA distributor outreach — tailored software` with the Primary-tested `A software idea for {{company}}` copy and `Digitelly` display identity.
 - Delete only the unused seed template. Archive the three templates referenced by historical campaigns instead of destroying campaign history.
+
+## [2026-12-07 18:05] Reliability — Per-template sender identities and session handoff
+
+### What
+- Added per-message `from_name` support to the shared outbound service and passed each template's sender identity through campaigns, sequences, and template test sends.
+- Personal outreach can now send as `Sameer` while distributor outreach sends as `Digitelly`, both through the verified `sameer@digitelly.net` mailbox.
+- Added `session.md` with production scope, approved copy, template-history policy, sender identities, campaign safeguards, known deliverability limitations, recovery paths, and pending local work.
+
+### Verification
+- Extended outbound-service coverage to prove a template sender overrides the mailbox fallback.
+- Run the complete suite, TypeScript, formatting, and production build before deployment, then verify only the two approved templates remain active.

@@ -59,6 +59,7 @@ class SendEmailJob implements ShouldQueue
 
         $mail = EmailRenderer::render($campaign->template, $contact, $send);
         $message = $outbound->create([
+            'from_name' => $campaign->template->from_name,
             'subject' => $mail['subject'],
             'html_body' => $mail['html'],
             'plain_body' => $mail['text'],
