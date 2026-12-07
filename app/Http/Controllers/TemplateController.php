@@ -15,7 +15,7 @@ class TemplateController extends Controller
     public function index()
     {
         return Inertia::render('Templates/Index', [
-            'templates' => Template::withCount('campaigns')->latest('updated_at')->get(),
+            'templates' => Template::active()->withCount('campaigns')->latest('updated_at')->get(),
         ]);
     }
 

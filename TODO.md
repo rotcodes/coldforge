@@ -23,6 +23,7 @@
 - [x] Agentic ColdForge Intelligence with bounded read tools, request history, prompt-injection resistance, and explicit editable draft creation
 - [x] Smart mail actions for summaries, classification confidence/reasoning, action items, next actions, and tone/length rewrites
 - [x] Wholesale-only CSV import and business-day 40/50/60 campaign ramp with per-recipient spacing
+- [x] Archive historical templates while keeping campaign history intact
 
 ## Remaining refinements
 

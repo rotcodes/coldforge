@@ -146,7 +146,7 @@ class ColdForgeToolRegistry
 
     private function templateOverview(array $args): array
     {
-        return Template::latest('updated_at')->limit($this->limit($args, 30))
+        return Template::active()->latest('updated_at')->limit($this->limit($args, 30))
             ->get(['id', 'name', 'subject', 'updated_at'])->toArray();
     }
 

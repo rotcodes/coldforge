@@ -17,7 +17,7 @@ class ScheduleWholesaleRamp extends Command
 {
     protected $signature = 'outreach:schedule-wholesale-ramp
         {--tag=wholesale-outreach-eligible : Contact eligibility tag}
-        {--template=Distributor outreach — orders and inventory : Existing template name}
+        {--template=USA distributor outreach — tailored software : Existing template name}
         {--start-date= : First date in YYYY-MM-DD; defaults to today in the selected timezone}
         {--start-time=11:00 : First-send local time}
         {--timezone=America/Chicago : IANA timezone for the recipient window}
@@ -70,7 +70,7 @@ class ScheduleWholesaleRamp extends Command
         if ($mailbox->daily_allowance < $maximum) {
             throw new RuntimeException("Mailbox daily allowance ({$mailbox->daily_allowance}) is below the requested maximum ({$maximum}).");
         }
-        $template = Template::where('name', (string) $this->option('template'))->first();
+        $template = Template::active()->where('name', (string) $this->option('template'))->first();
         if (! $template) {
             throw new RuntimeException('The approved outreach template was not found.');
         }

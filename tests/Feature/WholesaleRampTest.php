@@ -134,7 +134,7 @@ class WholesaleRampTest extends TestCase
     private function template(): Template
     {
         return Template::create([
-            'name' => 'Distributor outreach — orders and inventory',
+            'name' => 'USA distributor outreach — tailored software',
             'subject' => 'Orders and inventory at {{company}}',
             'from_email' => 'sameer@digitelly.net',
             'html_body' => '<p>{{personalized_opener}}</p>',

@@ -16,7 +16,7 @@ class SequenceController extends Controller
             'sequences' => Sequence::with(['steps.template:id,name,subject'])
                 ->withCount(['enrollments', 'enrollments as active_enrollments_count' => fn ($query) => $query->where('status', 'active')])
                 ->latest()->get(),
-            'templates' => Template::orderBy('name')->get(['id', 'name', 'subject']),
+            'templates' => Template::active()->orderBy('name')->get(['id', 'name', 'subject']),
         ]);
     }
 
