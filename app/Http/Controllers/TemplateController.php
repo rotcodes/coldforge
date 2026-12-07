@@ -62,6 +62,7 @@ class TemplateController extends Controller
         $mail = EmailRenderer::render($template, $contact);
         try {
             $message = $outbound->create([
+                'from_name' => $template->from_name,
                 'subject' => '[Test] '.$mail['subject'],
                 'html_body' => $mail['html'],
                 'plain_body' => $mail['text'],

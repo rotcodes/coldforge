@@ -43,10 +43,11 @@ class ColdForgeTest extends TestCase
         $mailbox = $this->mailbox();
         $mailbox->update(['signature_text' => "Sameer\nDigitelly"]);
         $message = app(OutboundMailService::class)->create([
-            'subject' => 'Hello', 'plain_body' => 'Body', 'source_type' => 'personal', 'idempotency_key' => 'once',
+            'from_name' => 'Template Sender', 'subject' => 'Hello', 'plain_body' => 'Body', 'source_type' => 'personal', 'idempotency_key' => 'once',
         ], [['type' => 'to', 'email' => 'client@example.com']], 'send');
 
         $this->assertStringContainsString("--\nSameer", $message->plain_body);
+        $this->assertSame('Template Sender', $message->from_name);
         $mailer = Mockery::mock(HostingerMailer::class);
         $mailer->shouldReceive('send')->once()->andReturn(MailDeliveryResult::accepted());
         $this->app->instance(HostingerMailer::class, $mailer);
