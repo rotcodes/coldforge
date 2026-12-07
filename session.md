@@ -105,6 +105,7 @@ Digitelly
 - Every recipient is tagged `resend-2026-12`. Do not resend to that tag again.
 - Who was eligible: received at least one campaign email marked `sent`, contact `active`, permission consented/legitimate_interest, not suppressed, not unsubscribed, never replied, no reply from anyone at the same company domain, no bounce/complaint event, address not found in any delivery-failure notice body.
 - Excluded: 23 addresses found in bounce notices, 12 unsubscribed, 1 replied, the owner's own test address, and 13 contacts with no first name or company (they would get "Hi ,"). Fix those 13 records before contacting them.
+- 2026-12-07: cleaned 104 distributor company/first names before sending: kept the part of "Store/Legal Name" that matches the email domain, removed Llc/Inc/Ltd/Co/Corp, fixed capitals (HBG, JCD, USA, Casey's), plus 7 manual corrections. Originals are in `/home/u105894521/backups/resend-20261207/names-before.json` (script `clean-names.php`). `sales@sanillc.com` was removed from campaign #10, which now has 19 (send #264 cancelled, tag removed).
 - Each batch is its own campaign: pause or cancel one day in the Campaigns UI without affecting the others. The send job re-checks status and suppression right before each email.
 - Scripts, the eligible list and checksums are in `/home/u105894521/backups/resend-20261207/` (`analyze.php`, `schedule.php --commit`, `eligible.json`). `schedule.php` refuses to run if `Resend —` campaigns already exist.
 
@@ -124,7 +125,7 @@ Digitelly
 - Open and click events can be triggered by Gmail image proxies or corporate security scanners. Treat replies as the strongest engagement signal, then clicks, then opens.
 - The unsubscribe GET endpoint can be visited by scanners and may create false opt-outs. Continue honoring existing suppressions, but fix the GET/POST confirmation behavior before scaling.
 - Avoid rapid placement-test bursts. Old developer copy with `Any room for another developer?`, `international contractors`, or literal placeholders repeatedly landed in Spam.
-- SPF, DKIM, and DMARC records are present for `digitelly.net`, but receiving-message headers are the authority for an individual delivery.
+- SPF covers Hostinger Mail, Hostinger Reach and Brevo, and each has DKIM CNAMEs (`hostingermail-a/b/c`, `reach-a/b`, `brevo1/2`). DMARC changed 2026-12-07 from `p=none` to `v=DMARC1; p=quarantine; rua=mailto:sameer@digitelly.net` through the Hostinger DNS API. Daily aggregate reports now arrive in the mailbox. Any new sending service must have DKIM/SPF set up for `digitelly.net` first, or its mail will be quarantined. Receiving-message headers are still the authority for an individual delivery.
 
 ## Recent recovery sets
 
