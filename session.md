@@ -98,6 +98,16 @@ Digitelly
 - Campaigns must re-check active status, permission, suppression, replies, mailbox readiness, daily allowance, and idempotency immediately before delivery.
 - Never use `migrate:fresh` or `db:wipe` in production.
 
+## Resend schedule (created 2026-12-07)
+
+- Campaigns #9–#17, named `Resend — distributor — <date> — <n>`, all on template 6 (`A software idea for {{company}}`, sender `Digitelly`). No follow-up wording.
+- 20 per weekday at 10:00 America/Chicago (21:00 PKT), one email every 360 s, so each batch takes about 1h54m. Dates: Dec 7, 8, 9, 10, 11, 14, 15, 16 (20 each) and Dec 17 (15). Total 175.
+- Every recipient is tagged `resend-2026-12`. Do not resend to that tag again.
+- Who was eligible: received at least one campaign email marked `sent`, contact `active`, permission consented/legitimate_interest, not suppressed, not unsubscribed, never replied, no reply from anyone at the same company domain, no bounce/complaint event, address not found in any delivery-failure notice body.
+- Excluded: 23 addresses found in bounce notices, 12 unsubscribed, 1 replied, the owner's own test address, and 13 contacts with no first name or company (they would get "Hi ,"). Fix those 13 records before contacting them.
+- Each batch is its own campaign: pause or cancel one day in the Campaigns UI without affecting the others. The send job re-checks status and suppression right before each email.
+- Scripts, the eligible list and checksums are in `/home/u105894521/backups/resend-20261207/` (`analyze.php`, `schedule.php --commit`, `eligible.json`). `schedule.php` refuses to run if `Resend —` campaigns already exist.
+
 ## Known deliverability limitations
 
 - ColdForge records SMTP acceptance as sent; it does not prove inbox placement.

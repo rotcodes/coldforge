@@ -608,3 +608,8 @@ Total                 48 tests · 320 assertions · 8.6s
 
 ### Next
 - Send a small first batch with template 6 and check where it lands before scaling. Campaign mail adds tracking and an unsubscribe footer, which the personal Primary test did not have.
+
+## [2026-12-07 18:20] Ops — 20/day distributor resend scheduled
+
+### What
+- Checked 225 contacts who had received a campaign email against bounce notices, unsubscribes, replies and suppressions. 175 clean contacts are scheduled as campaigns #9–#17 on template 6: 20 per weekday at 10:00 CT, one every 6 minutes. All are tagged `resend-2026-12`. Details are in `session.md` under "Resend schedule".
