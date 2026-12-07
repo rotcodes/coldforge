@@ -108,6 +108,14 @@ Digitelly
 - Each batch is its own campaign: pause or cancel one day in the Campaigns UI without affecting the others. The send job re-checks status and suppression right before each email.
 - Scripts, the eligible list and checksums are in `/home/u105894521/backups/resend-20261207/` (`analyze.php`, `schedule.php --commit`, `eligible.json`). `schedule.php` refuses to run if `Resend —` campaigns already exist.
 
+## UK personal outreach (created 2026-12-07)
+
+- Campaign #18 `Personal — UK — 2026-12-07 — 22` uses template 5 (sender `Sameer`). Starts 14:30 UK (19:30 PKT), one email every 250 s, finishing about 15:57 UK, before the 16:00 UK distributor resend.
+- 22 new contacts tagged `uk-personal-2026-12`, `legitimate_interest`. The research angle for each company is in `contacts.notes`. Shared inboxes use first name `there` (renders "Hi there,"). Lusia (Calder Conferences) and Caroline Moody keep real names. Lead #01 uses the company name `ASI Vehicle Solutions`, which matches the email domain.
+- UK Sport (`digital@`) and Creative Access (`tenders@`) are tender inboxes. The owner chose to include them in this send anyway.
+- Address checks: all 22 domains have working mail servers (MX). Checked from the owner's PC without sending: ASI exists and Mitchell's server accepts any address. The other 20 couldn't be checked because the home IP is on Spamhaus blocklists, which says nothing about the addresses. Watch for bounce notices after the send.
+- Script: `/home/u105894521/backups/uk-personal-20261207/schedule.php`. It refuses to run if a `Personal — UK —` campaign exists or any of the emails is already a contact.
+
 ## Known deliverability limitations
 
 - ColdForge records SMTP acceptance as sent; it does not prove inbox placement.

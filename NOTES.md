@@ -613,3 +613,8 @@ Total                 48 tests · 320 assertions · 8.6s
 
 ### What
 - Checked 225 contacts who had received a campaign email against bounce notices, unsubscribes, replies and suppressions. 175 clean contacts are scheduled as campaigns #9–#17 on template 6: 20 per weekday at 10:00 CT, one every 6 minutes. All are tagged `resend-2026-12`. Details are in `session.md` under "Resend schedule".
+
+## [2026-12-07 18:40] Ops — UK personal outreach scheduled
+
+### What
+- Created 22 UK contacts (tag `uk-personal-2026-12`) and campaign #18 on template 5 for 14:30–15:57 UK today, one email every 250 s. Details are in `session.md` under "UK personal outreach".
