@@ -593,3 +593,18 @@ Total                 48 tests · 320 assertions · 8.6s
 ### Verification
 - Extended outbound-service coverage to prove a template sender overrides the mailbox fallback.
 - Run the complete suite, TypeScript, formatting, and production build before deployment, then verify only the two approved templates remain active.
+
+## [2026-12-07 18:00] Deploy — Template archive, per-template senders, two active templates
+
+### What
+- Merged PR #13 and deployed `main` at `8a32d23` to production. Before deploying: 30 tests / 227 assertions passed, `tsc` and the build were clean.
+- Ran migration `2026_12_07_000001_add_is_archived_to_templates`. No frontend files changed, so the public `build` was left as is (same manifest checksum).
+- In production, in one transaction: created template 6 `USA distributor outreach — tailored software` (subject `A software idea for {{company}}`, sender `Digitelly`) from the body of the Primary-tested AuerPAK message, archived templates 2–4, and deleted the unused seed template 1.
+
+### Verification
+- The active template list shows only templates 5 and 6. 0 campaigns lost their template. 0 campaigns are running or scheduled.
+- Login returned HTTP 200, the queue cleared after the deploy, no new log errors, and the production checkout is clean.
+- Backup: `/home/u105894521/backups/template-sender-20261207T125657Z` (DB dump, public build, repository bundle, SHA256SUMS).
+
+### Next
+- Send a small first batch with template 6 and check where it lands before scaling. Campaign mail adds tracking and an unsubscribe footer, which the personal Primary test did not have.

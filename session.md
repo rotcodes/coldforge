@@ -1,6 +1,6 @@
 # ColdForge session handoff
 
-Last updated: 2026-12-07 (Asia/Karachi)
+Last updated: 2026-12-07 18:00 (Asia/Karachi)
 
 ## Project and production scope
 
@@ -73,9 +73,11 @@ Digitelly
 - Unused seed templates may be deleted.
 - Templates referenced by completed campaigns must not be deleted because that would erase or break historical campaign relationships.
 - Historical templates are archived with `templates.is_archived = true` and hidden from Templates, Compose, Campaigns, Sequences, Dashboard, Intelligence, and ramp-command pickers.
-- Current historical template IDs before the archive migration: IDs 2, 3, and 4.
-- Current unused seed template before cleanup: ID 1.
-- Current approved personal template: ID 5.
+- Production state since 2026-12-07 (deployed at `8a32d23`):
+  - ID 5: `Personal cold outreach — software engineer` (active)
+  - ID 6: `USA distributor outreach — tailored software` (active). Body copied from the Primary-tested AuerPAK message (mail_messages.id 307), with names replaced by `{{first_name}}` / `{{company}}`.
+  - IDs 2, 3, 4: archived (still linked to 6, 1 and 1 historical campaigns)
+  - ID 1: the unused seed template, deleted
 
 ## Per-template sender identity
 
@@ -111,13 +113,17 @@ Digitelly
 - Wholesale-ramp deployment: `/home/u105894521/backups/coldforge-wholesale-ramp-20261124T143413Z`
 - Direct distributor campaign DB snapshot: `/home/u105894521/backups/direct-distro-demo-20261203T170723Z`
 - Template-archive predeployment snapshot: `/home/u105894521/backups/template-archive-20261207T124533Z`
+- Template-sender/archive deployment (taken right before deploying `8a32d23` and the template cleanup; also holds the `template-cleanup.php` that was run): `/home/u105894521/backups/template-sender-20261207T125657Z`
 
 Each listed recovery directory includes a SHA-256 manifest for its retained artifacts.
 
 ## Pending/local work
 
 - The original checkout has an unfinished `codex/mail-workspace-layout` branch/worktree with a responsive mail-workspace redesign. It is not deployed. Preserve it; do not mix it into unrelated releases.
-- Template archive and per-template sender support are being finalized in the current change. Verify migration, active template count, historical campaign links, sender display names, HTTP health, scheduler/queue logs, and production Git cleanliness after deployment.
+- Template archive and per-template sender names are deployed and verified (2026-12-07). No campaigns are running or scheduled. Nothing has been sent with template 6 yet.
+- Campaign sends add click-tracking links, an unsubscribe footer and an open pixel, which the personal-compose Primary tests did not have. Send a small first batch before scaling template 6.
+- 7 `SyncMailboxJob` failures from 2026-12-02 remain in `failed_jobs`. They came before this deploy and have not been investigated.
+- `app/Services/IndustrySuggester.php` fails `pint --test`. This was already the case before this deploy.
 
 ## Standard verification before handoff
 
