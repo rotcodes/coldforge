@@ -570,3 +570,15 @@ Total                 48 tests · 320 assertions · 8.6s
 ### Live checks
 - Production `/up` and `/login` returned HTTP 200; `/` correctly returned HTTP 302. Git is clean on `main`, hPanel scheduler and queue logs show successful current runs, and application/public manifest hashes matched.
 - Removed only the temporary pre-swap public build after verification. The checksum-verified public-build archive in the recovery set remains available for rollback.
+
+## [2026-12-07 17:40] UX — Keep only active outreach templates visible
+
+### What
+- Added an archive state for templates so campaign-linked historical templates can be removed from active template pickers without deleting completed campaign records.
+- Applied the active-template scope to Templates, Compose, Campaigns, Sequences, Dashboard, Intelligence, and the wholesale ramp command.
+- Added a regression test proving archived templates remain stored but are excluded from active template and campaign lists.
+
+### Production intent
+- Keep `Personal cold outreach — software engineer` active for personal engineering outreach.
+- Add `USA distributor outreach — tailored software` with the Primary-tested `A software idea for {{company}}` copy and `Digitelly` display identity.
+- Delete only the unused seed template. Archive the three templates referenced by historical campaigns instead of destroying campaign history.

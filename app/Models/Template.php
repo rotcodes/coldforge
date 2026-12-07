@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Template extends Model
 {
-    protected $fillable = ['name', 'subject', 'from_name', 'from_email', 'reply_to', 'html_body', 'text_body', 'variables'];
+    protected $fillable = ['name', 'subject', 'from_name', 'from_email', 'reply_to', 'html_body', 'text_body', 'variables', 'is_archived'];
 
     protected function casts(): array
     {
-        return ['variables' => 'array'];
+        return ['variables' => 'array', 'is_archived' => 'boolean'];
     }
 
     protected static function booted(): void
@@ -29,5 +30,10 @@ class Template extends Model
     public function campaigns(): HasMany
     {
         return $this->hasMany(Campaign::class);
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_archived', false);
     }
 }

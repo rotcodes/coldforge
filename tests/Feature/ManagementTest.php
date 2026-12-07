@@ -53,6 +53,25 @@ class ManagementTest extends TestCase
         $this->assertSame('mailbox-secret', MailboxSetting::current()->password);
     }
 
+    public function test_archived_templates_are_hidden_from_active_template_lists(): void
+    {
+        $active = $this->template();
+        Template::create([
+            'name' => 'Historical template',
+            'subject' => 'Old subject',
+            'from_email' => 'owner@example.com',
+            'html_body' => '<p>Old</p>',
+            'is_archived' => true,
+        ]);
+
+        $this->get('/templates')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->has('templates', 1)
+            ->where('templates.0.id', $active->id));
+        $this->get('/campaigns/create')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->has('templates', 1)
+            ->where('templates.0.id', $active->id));
+    }
+
     public function test_campaign_audience_requires_explicit_permission_and_launch_safeguards(): void
     {
         Queue::fake();

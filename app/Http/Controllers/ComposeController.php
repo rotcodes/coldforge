@@ -23,7 +23,7 @@ class ComposeController extends Controller
 
         return Inertia::render('Mail/Compose', [
             'mailbox' => MailboxSetting::current()->only('email', 'display_name', 'timezone', 'signature_html', 'signature_text'),
-            'templates' => Template::orderBy('name')->get(['id', 'name', 'subject', 'html_body', 'text_body']),
+            'templates' => Template::active()->orderBy('name')->get(['id', 'name', 'subject', 'html_body', 'text_body']),
             'source' => $source,
             'mode' => $mode,
             'initial' => $this->initial($source, $mode),
@@ -38,7 +38,7 @@ class ComposeController extends Controller
 
         return Inertia::render('Mail/Compose', [
             'mailbox' => MailboxSetting::current()->only('email', 'display_name', 'timezone', 'signature_html', 'signature_text'),
-            'templates' => Template::orderBy('name')->get(['id', 'name', 'subject', 'html_body', 'text_body']),
+            'templates' => Template::active()->orderBy('name')->get(['id', 'name', 'subject', 'html_body', 'text_body']),
             'source' => null,
             'mode' => 'edit',
             'initial' => [

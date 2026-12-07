@@ -29,7 +29,7 @@ class CampaignController extends Controller
     public function create()
     {
         return Inertia::render('Campaigns/Create', [
-            'templates' => Template::latest('updated_at')->get(['id', 'name', 'subject', 'from_email', 'updated_at', 'variables']),
+            'templates' => Template::active()->latest('updated_at')->get(['id', 'name', 'subject', 'from_email', 'updated_at', 'variables']),
             'tags' => ContactController::allTags(),
             'activeCount' => Contact::matchingFilter([])->count(),
             'mailboxConfigured' => MailboxSetting::current()->configured(),

@@ -38,7 +38,7 @@ class DashboardController extends Controller
             ],
             'chart' => $sent,
             'campaigns' => Campaign::with('template:id,name')->latest()->limit(5)->get(),
-            'templates' => Template::orderBy('name')->get(['id', 'name']),
+            'templates' => Template::active()->orderBy('name')->get(['id', 'name']),
             'contactCount' => Contact::where('status', 'active')->count(),
             'readiness' => $this->readiness(),
             'operations' => [
