@@ -24,6 +24,7 @@
 - [x] Smart mail actions for summaries, classification confidence/reasoning, action items, next actions, and tone/length rewrites
 - [x] Wholesale-only CSV import and business-day 40/50/60 campaign ramp with per-recipient spacing
 - [x] Archive historical templates while keeping campaign history intact
+- [x] Count synchronized successful campaign mail in sending-health monitoring to prevent false automatic pauses
 
 ## Remaining refinements
 

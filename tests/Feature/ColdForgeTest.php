@@ -18,6 +18,7 @@ use App\Models\Template;
 use App\Models\User;
 use App\Services\AI\StructuredAiClient;
 use App\Services\Deliverability\InboundSignalProcessor;
+use App\Services\Deliverability\SendingHealthMonitor;
 use App\Services\EmailRenderer;
 use App\Services\Mailbox\HostingerMailer;
 use App\Services\Mailbox\MailDeliveryResult;
@@ -224,6 +225,66 @@ class ColdForgeTest extends TestCase
         $this->assertSame('bounced', $send->fresh()->status);
         $this->assertSame('stopped', SequenceEnrollment::first()->fresh()->status);
         $this->assertDatabaseHas('suppressions', ['email' => 'missing@example.com', 'reason' => 'hard_bounce']);
+    }
+
+    public function test_sending_health_counts_synced_campaign_messages_as_successes(): void
+    {
+        $mailbox = $this->mailbox();
+
+        foreach (range(1, 9) as $position) {
+            MailMessage::create([
+                'direction' => 'outgoing',
+                'source_type' => 'campaign',
+                'source_id' => 1,
+                'status' => 'synced',
+                'subject' => "Accepted {$position}",
+            ]);
+        }
+        MailMessage::create([
+            'direction' => 'outgoing',
+            'source_type' => 'campaign',
+            'source_id' => 1,
+            'status' => 'uncertain',
+            'subject' => 'Uncertain delivery',
+        ]);
+
+        $this->assertFalse(app(SendingHealthMonitor::class)->evaluate());
+        $this->assertFalse($mailbox->fresh()->automation_paused);
+        $this->assertDatabaseMissing('activity_logs', ['action' => 'automation:auto_paused']);
+    }
+
+    public function test_sending_health_still_pauses_at_failure_threshold(): void
+    {
+        $mailbox = $this->mailbox();
+
+        foreach (range(1, 8) as $position) {
+            MailMessage::create([
+                'direction' => 'outgoing',
+                'source_type' => 'campaign',
+                'source_id' => 1,
+                'status' => 'synced',
+                'subject' => "Accepted {$position}",
+            ]);
+        }
+        foreach (range(1, 2) as $position) {
+            MailMessage::create([
+                'direction' => 'outgoing',
+                'source_type' => 'campaign',
+                'source_id' => 1,
+                'status' => 'uncertain',
+                'subject' => "Uncertain {$position}",
+            ]);
+        }
+
+        $recent = MailMessage::whereIn('source_type', ['campaign', 'sequence'])
+            ->whereIn('status', ['sent', 'synced', 'failed', 'uncertain'])
+            ->get();
+        $this->assertCount(10, $recent);
+        $this->assertSame(2, $recent->whereIn('status', ['failed', 'uncertain'])->count());
+
+        $this->assertTrue(app(SendingHealthMonitor::class)->evaluate());
+        $this->assertTrue($mailbox->fresh()->automation_paused);
+        $this->assertDatabaseHas('activity_logs', ['action' => 'automation:auto_paused']);
     }
 
     private function mailbox(): MailboxSetting

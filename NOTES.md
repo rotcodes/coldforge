@@ -624,3 +624,9 @@ Total                 48 tests · 320 assertions · 8.6s
 ### What
 - Cleaned 104 queued distributor company/first names (originals backed up). Removed one contact with no usable name from #10. All 196 queued subjects checked clean.
 - DMARC changed from `p=none` to `p=quarantine` with `rua` reports to sameer@digitelly.net, through the Hostinger DNS API. Only `_dmarc` was replaced.
+
+## [2026-12-14 16:15] Step 24 — Prevent false sending-health pauses
+
+- Included synchronized outbound campaign and sequence messages in the sending-health success sample.
+- Added regression coverage proving one uncertain result among nine synchronized successes does not pause automation, while the configured 20% threshold still does.
+- Next: deploy, resume the paused mailbox, and verify the held campaign queue progresses.
