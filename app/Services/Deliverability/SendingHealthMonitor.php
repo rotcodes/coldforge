@@ -10,12 +10,19 @@ class SendingHealthMonitor
 {
     public function evaluate(): bool
     {
-        $recent = MailMessage::whereIn('source_type', ['campaign', 'sequence'])->whereIn('status', ['sent', 'failed', 'uncertain'])->latest('id')->limit(50)->get();
+        // Outgoing messages become `synced` after mailbox synchronization. Keep
+        // those accepted deliveries in the health sample; otherwise old
+        // uncertain records eventually dominate and trigger a false pause.
+        $recent = MailMessage::whereIn('source_type', ['campaign', 'sequence'])
+            ->whereIn('status', ['sent', 'synced', 'failed', 'uncertain'])
+            ->latest('id')
+            ->limit(50)
+            ->get();
         if ($recent->count() < 10) {
             return false;
         }
         $failures = $recent->whereIn('status', ['failed', 'uncertain'])->count();
-        if (($failures / $recent->count()) < 0.2) {
+        if (($failures * 5) < $recent->count()) {
             return false;
         }
 
