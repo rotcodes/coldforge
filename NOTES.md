@@ -630,3 +630,12 @@ Total                 48 tests · 320 assertions · 8.6s
 - Included synchronized outbound campaign and sequence messages in the sending-health success sample.
 - Added regression coverage proving one uncertain result among nine synchronized successes does not pause automation, while the configured 20% threshold still does.
 - Next: deploy, resume the paused mailbox, and verify the held campaign queue progresses.
+
+## [2026-12-23 18:43] Step 25 — Verify USA delivery and preserve message sender names
+
+- Confirmed SSH access recovered without changing credentials. The Dec 22 USA campaign completed 200 sends; the Dec 23 campaign has 200 recipients scheduled at 13:50 UTC. UK campaigns remain paused.
+- Added delivery-review suppressions for 17 USA addresses with new failure notices. None matched the current pending schedule. Refreshed the expired daily allowance through the existing mailbox method.
+- Verified three DMARC reports received Dec 23 cover Dec 21 activity; DNS remains `v=DMARC1; p=quarantine` without a reporting address.
+- Fixed SMTP MIME construction to honor the message's sender display name, falling back to the mailbox default only when it is blank. This preserves Digitelly for company outreach and Sameer for personal messages without changing the authenticated address.
+- Added offline MIME-header regression checks for both sender names and null, empty, and whitespace fallbacks. Tests do not connect to SMTP or IMAP.
+- Validation: all 34 PHP tests passed (242 assertions); TypeScript checking, production build, and Pint passed. Deploy only the verified PHP change and documentation, preserving production configuration and hPanel jobs.
