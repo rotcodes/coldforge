@@ -54,7 +54,7 @@ class HostingerMailer
     private function build(MailMessage $message, MailboxSetting $mailbox): Email
     {
         $email = (new Email)
-            ->from(new Address($mailbox->email, $mailbox->display_name ?: ''))
+            ->from(new Address($mailbox->email, filled($message->from_name) ? $message->from_name : ($mailbox->display_name ?: '')))
             ->subject($message->subject ?: '(no subject)');
 
         foreach (['to', 'cc', 'bcc'] as $type) {

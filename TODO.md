@@ -3,6 +3,7 @@
 ## Implemented
 
 - [x] One encrypted Hostinger SMTP/IMAP mailbox with separate connection tests
+- [x] Preserve each message's sender display name in SMTP headers, with mailbox fallback
 - [x] Full-folder historical and incremental IMAP synchronization with UID checkpoints
 - [x] Three-panel mail workspace with search, threads, read/star/archive/trash actions
 - [x] Personal compose, reply, forward, attachments, drafts, scheduled mail, retry/cancel
