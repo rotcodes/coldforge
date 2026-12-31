@@ -70,8 +70,9 @@ class InboundSignalProcessor
         $patterns = [
             '/(?:Final-Recipient|Original-Recipient):\s*(?:(?:rfc822|utf-8)\s*;)?\s*<?([^\s<>;]+)/i',
             '/^X-Failed-Recipients:\s*<?([^\s<>,;]+)/mi',
-            '/<([^\s<>]+@[^\s<>]+)>\s*:/i',
+            '/<([^\s<>]+@[^\s<>]+)>\s*(?::|\.\.\.\s*Deferred:)/i',
             '/(?:wasn.t delivered to|was not delivered to|your message to(?: the Microsoft 365 group)?)\s+<?([^\s<>]+@[^\s<>]+)/iu',
+            '/(?:email|message) couldn.t be forwarded from\s+<?([^\s<>]+@[^\s<>]+)/iu',
             '/(?:Delivery has failed to these recipients or groups|following recipients? (?:has|have) finally failed):[\s\S]{0,350}?([A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,})/i',
             '/addressed to\s+<?([^\s<>]+@[^\s<>]+)/i',
         ];
