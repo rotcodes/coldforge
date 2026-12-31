@@ -649,3 +649,9 @@ Total                 48 tests · 320 assertions · 8.6s
 - Include the configured postal address in the plain-text campaign footer as well as HTML.
 - Added six database-isolated regression tests covering provider failures, historical message correlation, DMARC/success notifications, temporary errors, explicit and quoted opt-outs, preserved suppressions, and both MIME footer alternatives. No real mail is sent by tests.
 - Validation: 40 PHP tests passed (284 assertions), plus TypeScript checking, the production build, and Pint. Back up production files and affected delivery records before deployment and historical reconciliation. These fixes do not guarantee Gmail inbox placement or establish the specific cause of the separate test inbox's Spam classification.
+
+## [2026-12-31 17:54] Step 27 — Resolve forwarded and deferred report recipients
+
+- Inspected the two remaining unmatched reports: Outlook's recipient-side forwarding failure and a four-hour SMTP deferral caused by insufficient recipient-server storage.
+- Recognize both recipient formats without confusing the envelope sender with the failed recipient. Preserve the distinction between a permanent delivery rejection and a temporary deferral; neither alone proves a nonexistent mailbox.
+- Extended the existing provider/temporary regression cases with these exact report shapes. Reconcile only these two records after deployment, preserving suppression history and all production configuration.

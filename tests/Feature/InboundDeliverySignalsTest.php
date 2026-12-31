@@ -25,6 +25,7 @@ class InboundDeliverySignalsTest extends TestCase
             "This is the mail system.\n<missing@example.com>: host mail.example.com said: 550 5.4.1 Recipient address rejected: Access denied.",
             "Your message to missing@example.com couldn't be delivered.\nmissing wasn't found at example.com.",
             '<missing@example.com>: Host or domain name not found. Name service error.',
+            "Your email couldn't be forwarded from missing@example.com to another email address.\nRemote server returned 552 5.2.0 Authentication required.",
         ];
         foreach ($bodies as $index => $body) {
             $contact = Contact::firstOrCreate(['email' => 'missing@example.com'], ['permission_status' => 'consented']);
@@ -65,7 +66,7 @@ class InboundDeliverySignalsTest extends TestCase
     {
         $contact = Contact::create(['email' => 'busy@example.com', 'permission_status' => 'consented']);
         $report = MailMessage::create(['direction' => 'incoming', 'from_email' => 'postmaster@amazonses.com', 'subject' => 'Dmarc Aggregate Report Domain: {example.org}', 'plain_body' => 'This MIME email was sent through Amazon SES.']);
-        $temporary = MailMessage::create(['direction' => 'incoming', 'from_email' => 'mailer-daemon@example.org', 'subject' => 'Undelivered Mail Returned to Sender', 'plain_body' => '<busy@example.com>: host mail.example.com [5.79.25.26] said: 421 4.7.1 Try again later. Previous diagnostic: no such user.']);
+        $temporary = MailMessage::create(['direction' => 'incoming', 'from_email' => 'mailer-daemon@example.org', 'subject' => 'Undelivered Mail Returned to Sender', 'plain_body' => 'MAIL From:<owner@example.org> SIZE=5000. Host [5.79.25.26] said 452 4.3.1 Insufficient storage. <busy@example.com>... Deferred: 452 4.3.1 Insufficient storage. Previous diagnostic: no such user.']);
         $success = MailMessage::create(['direction' => 'incoming', 'from_email' => 'postmaster@example.org', 'subject' => 'Delivery Status Notification (Success)', 'plain_body' => "Final-Recipient: rfc822; busy@example.com\nStatus: 2.0.0"]);
 
         $this->assertSame(1, app(InboundSignalProcessor::class)->process());
