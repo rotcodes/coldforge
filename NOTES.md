@@ -639,3 +639,13 @@ Total                 48 tests · 320 assertions · 8.6s
 - Fixed SMTP MIME construction to honor the message's sender display name, falling back to the mailbox default only when it is blank. This preserves Digitelly for company outreach and Sameer for personal messages without changing the authenticated address.
 - Added offline MIME-header regression checks for both sender names and null, empty, and whitespace fallbacks. Tests do not connect to SMTP or IMAP.
 - Validation: all 34 PHP tests passed (242 assertions); TypeScript checking, production build, and Pint passed. Deploy only the verified PHP change and documentation, preserving production configuration and hPanel jobs.
+
+## [2026-12-31 17:45] Step 26 — Repair inbound delivery signals and complete text footers
+
+- A fresh Gmail receipt passed SPF, DKIM, and DMARC and arrived in Inbox/Promotions. TLS 1.3, matching forward/reverse DNS for the sending relay, and HTTPS on the main, demo, and mail domains were verified. No authentication/DNS policy changes were justified.
+- Found 78 unlinked historical delivery signals, two DMARC reports mislabeled as bounces, and a missed `remove my details` opt-out.
+- Parse the human-readable failure formats used by Gmail, Outlook, and MailChannels; correlate failures to synchronized outgoing messages, preferring message references over the most recent send. Keep temporary failures and success notifications distinct from permanent failures.
+- Exclude DMARC aggregate reports from DSN detection. Honor direct removal requests while excluding quoted unsubscribe footers and preserving existing opt-outs/complaints.
+- Include the configured postal address in the plain-text campaign footer as well as HTML.
+- Added six database-isolated regression tests covering provider failures, historical message correlation, DMARC/success notifications, temporary errors, explicit and quoted opt-outs, preserved suppressions, and both MIME footer alternatives. No real mail is sent by tests.
+- Validation: 40 PHP tests passed (284 assertions), plus TypeScript checking, the production build, and Pint. Back up production files and affected delivery records before deployment and historical reconciliation. These fixes do not guarantee Gmail inbox placement or establish the specific cause of the separate test inbox's Spam classification.

@@ -32,7 +32,8 @@ class EmailRenderer
             $hasOwnUnsub = str_contains($template->html_body, 'unsubscribe_url');
             $html = self::appendFooter($html, $send, $hasOwnUnsub ? null : $unsubscribeUrl, $mailbox);
             if ($text !== null && ! str_contains($template->text_body, 'unsubscribe_url')) {
-                $text .= "\n\n--\nUnsubscribe: {$unsubscribeUrl}";
+                $address = $mailbox->physical_address ? $mailbox->physical_address."\n" : '';
+                $text .= "\n\n--\n{$address}Unsubscribe: {$unsubscribeUrl}";
             }
         }
 
