@@ -26,6 +26,8 @@
 - [x] Wholesale-only CSV import and business-day 40/50/60 campaign ramp with per-recipient spacing
 - [x] Archive historical templates while keeping campaign history intact
 - [x] Count synchronized successful campaign mail in sending-health monitoring to prevent false automatic pauses
+- [x] Correlate provider delivery failures and explicit opt-outs reliably without treating DMARC reports as bounces
+- [x] Include the physical mailing address in both HTML and plain-text campaign footers
 
 ## Remaining refinements
 
